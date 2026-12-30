@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dakshshah.vercel.app
 
-## Getting Started
+My personal site. A single page with tabbed sections for background,
+internships, projects, stack and education.
 
-First, run the development server:
+**Live:** https://dakshshah.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+- **Next.js 16.5** (App Router) with **React 19.3**, TypeScript, Turbopack
+- **Tailwind CSS 4.3**, with the palette and type scale declared as design
+  tokens in a single `@theme` block
+- **simple-icons** for brand logos, imported by name so the bundle only
+  carries the ~30 marks actually used instead of all 3,000-odd
+- `next/font` for Gabarito, Nunito and Sono, self-hosted at build time
+- `next/image` with static imports, so every photo gets a generated blur
+  placeholder and a correct intrinsic size
+
+## Layout
+
+```
+app/
+  layout.tsx     fonts, metadata, the animated background layers
+  globals.css    design tokens, keyframes, component classes
+  portfolio.tsx  the page itself, tab state, photo deck
+  tech.tsx       logo chips and the grouped stack grid
+lib/
+  content.ts     all copy and data, typed and kept out of the markup
+  icons.ts       the explicit simple-icons imports
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Everything that reads as content lives in `lib/content.ts`. Editing the
+site's text never means touching a component.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Notes on a couple of choices
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The background is five stacked layers (grid, contour, three colour washes
+and an SVG turbulence grain) rather than an image, so it costs no network
+requests and scales to any viewport. It sits behind everything at
+`z-index: -1`, which means `body` has to stay transparent and the page
+colour belongs on `html`.
 
-## Learn More
+Accent colours are passed down as a CSS custom property through inline
+`style`, not as Tailwind classes. Tailwind can't generate class names at
+runtime, and per-section accents are a runtime value.
 
-To learn more about Next.js, take a look at the following resources:
+Every animation is wrapped in `prefers-reduced-motion`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Running it
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deployed on Vercel from `main`.
