@@ -231,7 +231,6 @@ export const education = {
   when: "Aug. 2025 – May 2028",
   where: "University Park, PA",
   details: [
-    "GPA 3.6 / 4.0",
     "1st Place, Xtract Track — SteelHacks XIII, University of Pittsburgh (Sept. 2026)",
     "Coursework: Data Structures & Algorithms, Object-Oriented Programming, Discrete Mathematics, Software Engineering, Multivariable Calculus",
     "Nittany AI, Nittany Data Labs, South Asian Student Association, AWS Cloud Club",

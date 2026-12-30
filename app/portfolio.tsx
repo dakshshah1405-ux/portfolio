@@ -153,13 +153,25 @@ export default function Portfolio() {
               </div>
 
               <nav className="mt-8 flex flex-wrap gap-2.5">
-                <a className="pill font-mono" href={profile.github} style={tint("#4D94FF")}>
+                <a
+                  className="pill font-mono"
+                  href={profile.github}
+                  style={tint("#4D94FF")}
+                >
                   GitHub ↗
                 </a>
-                <a className="pill font-mono" href={profile.linkedin} style={tint("#4D94FF")}>
+                <a
+                  className="pill font-mono"
+                  href={profile.linkedin}
+                  style={tint("#4D94FF")}
+                >
                   LinkedIn ↗
                 </a>
-                <a className="pill font-mono" href={`mailto:${profile.email}`} style={tint("#7DB8FF")}>
+                <a
+                  className="pill font-mono"
+                  href={`mailto:${profile.email}`}
+                  style={tint("#7DB8FF")}
+                >
                   Email
                 </a>
               </nav>
@@ -198,10 +210,18 @@ export default function Portfolio() {
                   {profile.email}
                 </a>
                 <div className="mt-6 flex flex-wrap gap-2.5">
-                  <a className="pill font-mono" href={profile.github} style={tint("#4D94FF")}>
+                  <a
+                    className="pill font-mono"
+                    href={profile.github}
+                    style={tint("#4D94FF")}
+                  >
                     GitHub &#8599;
                   </a>
-                  <a className="pill font-mono" href={profile.linkedin} style={tint("#4D94FF")}>
+                  <a
+                    className="pill font-mono"
+                    href={profile.linkedin}
+                    style={tint("#4D94FF")}
+                  >
                     LinkedIn &#8599;
                   </a>
                 </div>
@@ -211,10 +231,18 @@ export default function Portfolio() {
 
           {tab === "internships" &&
             experience.map((job) => (
-              <article key={job.org} className="entry mb-10" style={tint(active.accent)}>
+              <article
+                key={job.org}
+                className="entry mb-10"
+                style={tint(active.accent)}
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="font-serif text-[1.55rem] leading-tight">{job.role}</h3>
-                  <span className="font-mono text-[11.5px] text-faint">{job.when}</span>
+                  <h3 className="font-serif text-[1.55rem] leading-tight">
+                    {job.role}
+                  </h3>
+                  <span className="font-mono text-[11.5px] text-faint">
+                    {job.when}
+                  </span>
                 </div>
                 <p className="mt-1 text-[14px] text-muted">
                   {job.org} · {job.where}
@@ -231,12 +259,18 @@ export default function Portfolio() {
           {tab === "projects" && (
             <>
               {projects.map((proj) => (
-                <article key={proj.name} className="entry mb-12" style={tint(proj.accent)}>
+                <article
+                  key={proj.name}
+                  className="entry mb-12"
+                  style={tint(proj.accent)}
+                >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h3 className="font-serif text-[1.95rem] leading-tight text-[var(--accent)]">
                       {proj.name}
                     </h3>
-                    <span className="font-mono text-[11.5px] text-faint">{proj.when}</span>
+                    <span className="font-mono text-[11.5px] text-faint">
+                      {proj.when}
+                    </span>
                   </div>
                   <p className="mt-1.5 font-serif text-[1.0625rem] italic text-muted">
                     {proj.blurb}
@@ -268,7 +302,11 @@ export default function Portfolio() {
                 </h3>
                 <div className="mt-6 space-y-7">
                   {alsoBuilt.map((item) => (
-                    <div key={item.name} className="entry" style={tint(item.accent)}>
+                    <div
+                      key={item.name}
+                      className="entry"
+                      style={tint(item.accent)}
+                    >
                       <h4 className="text-[15.5px] font-medium">{item.name}</h4>
                       <p className="mt-0.5 font-mono text-[11.5px] text-[var(--accent)]">
                         {item.stack}
@@ -297,25 +335,36 @@ export default function Portfolio() {
           )}
 
           {tab === "education" && (
-            <article className="entry" style={tint(active.accent)}>
-              <div className="flex items-start gap-5">
-                <div className="badge" title="Pennsylvania State University">
-                  <Image src={psu} alt="Penn State" sizes="52px" priority={false} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <h3 className="font-serif text-[1.55rem]">{education.school}</h3>
-                    <span className="font-mono text-[11.5px] text-faint">
-                      {education.when}
-                    </span>
+            <div className="sky" style={tint(active.accent)}>
+              <div className="sky-clouds sky-clouds-a" aria-hidden="true" />
+              <div className="sky-clouds sky-clouds-b" aria-hidden="true" />
+              <article className="sky-body">
+                <div className="flex items-start gap-5">
+                  <div className="badge" title="Pennsylvania State University">
+                    <Image
+                      src={psu}
+                      alt="Penn State"
+                      sizes="52px"
+                      priority={false}
+                    />
                   </div>
-                  <p className="mt-1 text-[14px] text-muted">
-                    {education.degree} · {education.where}
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                      <h3 className="font-serif text-[1.55rem]">
+                        {education.school}
+                      </h3>
+                      <span className="font-mono text-[11.5px] text-faint">
+                        {education.when}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[14px] text-muted">
+                      {education.degree} · {education.where}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <Bullets items={education.details} />
-            </article>
+                <Bullets items={education.details} />
+              </article>
+            </div>
           )}
         </div>
 

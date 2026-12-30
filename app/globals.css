@@ -7,6 +7,7 @@
   --color-faint: #606E80;
   --color-rule: #1C2534;
   --color-accent: #4D94FF;
+  --color-sky: #7DB8FF;
 
   --font-serif: var(--font-display);
   --font-sans: var(--font-body);
@@ -374,6 +375,86 @@ h1.font-serif {
 
 @media (prefers-reduced-motion: reduce) {
   .deck-card, .deck-dot { transition: none; }
+}
+
+/* ---------- dusk sky (education) ---------- */
+
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    var(--color-paper) 0%,
+    color-mix(in srgb, var(--color-accent) 7%, var(--color-paper)) 40%,
+    color-mix(in srgb, var(--color-accent) 20%, var(--color-paper)) 74%,
+    color-mix(in srgb, var(--color-sky) 34%, var(--color-paper)) 100%
+  );
+}
+
+/* the glow sitting just above the horizon */
+.sky::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -8%;
+  bottom: -32%;
+  width: 68%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-sky) 42%, transparent),
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.sky-clouds {
+  position: absolute;
+  z-index: 1;
+  inset: -12% -60%;
+  pointer-events: none;
+  will-change: transform;
+}
+.sky-clouds-a {
+  background:
+    radial-gradient(38% 17% at 14% 58%, color-mix(in srgb, var(--color-sky) 26%, transparent), transparent 72%),
+    radial-gradient(30% 13% at 33% 70%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 74%),
+    radial-gradient(44% 19% at 57% 63%, color-mix(in srgb, var(--color-sky) 22%, transparent), transparent 72%),
+    radial-gradient(26% 12% at 78% 74%, color-mix(in srgb, var(--color-accent) 24%, transparent), transparent 74%);
+  animation: drift-a 96s linear infinite;
+}
+.sky-clouds-b {
+  background:
+    radial-gradient(34% 12% at 24% 40%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 74%),
+    radial-gradient(28% 10% at 52% 31%, color-mix(in srgb, var(--color-sky) 15%, transparent), transparent 76%),
+    radial-gradient(40% 14% at 80% 45%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 74%);
+  animation: drift-b 148s linear infinite;
+}
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(22%, 0, 0); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-18%, 0, 0); }
+}
+
+.sky-body {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 1.75rem 4.5rem;
+}
+@media (min-width: 640px) {
+  .sky-body { padding: 2.5rem 2.25rem 5.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-clouds { animation: none; }
 }
 
 /* ---------- tech logos ---------- */
